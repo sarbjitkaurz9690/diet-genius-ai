@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diet Genius AI</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f0f7f1; color: #1d2b22; }
+  header { background: #2e7d4f; color: white; padding: 18px; text-align: center; }
+  header h1 { margin: 0; font-size: 26px; }
+  main { max-width: 820px; margin: 0 auto; padding: 16px; }
+  .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  label { display: block; margin: 10px 0 4px; font-weight: bold; font-size: 14px; }
+  input, select { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #b7c9bc; border-radius: 8px; box-sizing: border-box; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { margin-top: 16px; width: 100%; padding: 14px; font-size: 18px; color: white; background: #2e7d4f; border: 0; border-radius: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { background: #e6f3ea; border-radius: 10px; padding: 12px; text-align: center; }
+  .stat b { display: block; font-size: 22px; }
+  .day h3 { margin: 0 0 8px; color: #2e7d4f; }
+  .meal { border-top: 1px solid #e1e8e3; padding: 8px 0; font-size: 14px; }
+  .meal small { color: #55665b; display: block; }
+  .error { color: #b00020; font-weight: bold; }
+  .note { font-size: 12px; color: #55665b; text-align: center; }
+</style>
+</head>
+<body>
+<header><h1>Diet Genius AI</h1></header>
+<main>
+  <div class="card">
+    <div class="row">
+      <div><label>Age</label><input id="age" type="number" value="28"></div>
+      <div><label>Sex</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+      <div><label>Height (cm)</label><input id="height" type="number" value="175"></div>
+      <div><label>Weight (kg)</label><input id="weight" type="number" value="78"></div>
+    </div>
+    <label>Activity</label>
+    <select id="activity">
+      <option value="sedentary">Sedentary (little exercise)</option>
+      <option value="light">Light (1-3 days/week)</option>
+      <option value="moderate" selected>Moderate (3-5 days/week)</option>
+      <option value="active">Active (6-7 days/week)</option>
+      <option value="very_active">Very active (hard exercise daily)</option>
+    </select>
+    <label>Goal</label>
+    <select id="goal">
+      <option value="lose">Lose weight</option>
+      <option value="maintain">Maintain weight</option>
+      <option value="gain">Gain weight</option>
+    </select>
+    <label>Diet type</label>
+    <select id="diet">
+      <option value="none">No restriction</option>
+      <option value="vegetarian">Vegetarian</option>
+      <option value="vegan">Vegan</option>
+    </select>
+    <label>Allergies (separate with commas)</label>
+    <input id="allergies" type="text" placeholder="e.g. peanut, milk">
+    <button id="go">Get my plan</button>
+  </div>
+  <div id="result"></div>
+  <p class="note">General information only, not medical advice. Consult a professional.</p>
+</main>
+<script>
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function val(id) { return document.getElementById(id).value; }
+
+async function post(url, body) {
+  var r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) {
+    var msg = "Something went wrong (" + r.status + "). Please check your numbers.";
+    throw new Error(msg);
+  }
+  return r.json();
+}
+
+document.getElementById("go").addEventListener("click", async function () {
+  var out = document.getElementById("result");
+  out.replaceChildren(el("div", "card", "Making your plan..."));
+  var profile = {
+    age: Number(val("age")),
+    sex: val("sex"),
+    height_cm: Number(val("height")),
+    weight_kg: Number(val("weight")),
+    activity: val("activity"),
+    goal: val("goal"),
+    diet_type: val("diet"),
+    allergies: val("allergies").split(",").map(function (s) { return s.trim(); }).filter(Boolean)
+  };
+  try {
+    var t = await post("/targets", profile);
+    var plan = await post("/plan", profile);
+    out.replaceChildren();
+
+    var top = el("div", "card");
+    top.appendChild(el("h2", "", "Your daily targets"));
+    var stats = el("div", "stats");
+    [["Calories", t.calories + " kcal"], ["Protein", t.protein_g + " g"],
+     ["Carbs", t.carbs_g + " g"], ["Fat", t.fat_g + " g"]].forEach(function (s) {
+      var box = el("div", "stat");
+      box.appendChild(el("b", "", s[1]));
+      box.appendChild(el("span", "", s[0]));
+      stats.appendChild(box);
+    });
+    top.appendChild(stats);
+    out.appendChild(top);
+
+    plan.days.forEach(function (d) {
+      var card = el("div", "card day");
+      card.appendChild(el("h3", "", d.day));
+      var labels = ["Breakfast", "Lunch", "Dinner", "Snack"];
+      d.meals.forEach(function (m, i) {
+        var row = el("div", "meal");
+        row.appendChild(el("b", "", labels[i] + ": " + m.name));
+        row.appendChild(el("small", "", m.calories + " kcal | P " + m.protein_g + "g | C " + m.carbs_g + "g | F " + m.fat_g + "g"));
+        card.appendChild(row);
+      });
+      out.appendChild(card);
+    });
+  } catch (e) {
+    out.replaceChildren(el("div", "card error", e.message));
+  }
+});
+</script>
+</body>
+</html>
