@@ -5,29 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diet Genius AI</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #f0f7f1; color: #1d2b22; }
-  header { background: #2e7d4f; color: white; padding: 18px; text-align: center; }
-  header h1 { margin: 0; font-size: 26px; }
-  main { max-width: 820px; margin: 0 auto; padding: 16px; }
-  .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-  label { display: block; margin: 10px 0 4px; font-weight: bold; font-size: 14px; }
-  input, select { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #b7c9bc; border-radius: 8px; box-sizing: border-box; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  button { margin-top: 16px; width: 100%; padding: 14px; font-size: 18px; color: white; background: #2e7d4f; border: 0; border-radius: 10px; }
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .stat { background: #e6f3ea; border-radius: 10px; padding: 12px; text-align: center; }
-  .stat b { display: block; font-size: 22px; }
-  .day h3 { margin: 0 0 8px; color: #2e7d4f; }
-  .meal { border-top: 1px solid #e1e8e3; padding: 8px 0; font-size: 14px; }
-  .meal small { color: #55665b; display: block; }
-  .error { color: #b00020; font-weight: bold; }
-  .note { font-size: 12px; color: #55665b; text-align: center; }
+:root{--g:#7ab51d;--dg:#1c2b10;--soft:#eef6dd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#f7faf0;color:var(--dg);padding-bottom:84px}
+.hero{background:linear-gradient(170deg,#dcefb4,#f7faf0);text-align:center;padding:36px 20px 30px}
+.big{font-size:96px}
+.hero h1{font-size:36px;margin:6px 0;line-height:1.15}
+.hero h1 span{color:var(--g)}
+.hero p{color:#5b6b4a;margin:0 0 22px}
+.cta{display:flex;align-items:center;justify-content:center;position:relative;background:var(--g);color:#fff;border-radius:40px;padding:17px 70px;font-weight:bold;font-size:18px;text-decoration:none;max-width:420px;margin:0 auto}
+.cta i{position:absolute;right:6px;top:6px;bottom:6px;width:46px;border-radius:50%;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(60,90,20,.1)}
+h2{margin:0;font-size:20px}
+small{color:#6b7a5a}
+label{display:block;margin:12px 0 4px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #dbe8c4;border-radius:14px;background:#fcfef8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#go{width:100%;margin-top:18px;border:0;cursor:pointer}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.sb{border:1px solid #dbe8c4;background:#fff;color:var(--dg);border-radius:12px;padding:8px 12px;font-size:14px}
+summary{font-weight:bold;cursor:pointer}
+.gi{padding:6px 0;border-top:1px solid #eef3e4;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.tab{flex:0 0 auto;min-width:62px;padding:8px 10px;border-radius:16px;background:var(--soft);border:0;color:var(--dg)}
+.tab b,.tab span{display:block}
+.tab span{font-size:11px}
+.tab.on{background:var(--g);color:#fff}
+.ringbox{position:relative;width:190px;height:190px;margin:0 auto 12px}
+.ringbox div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringbox b{font-size:34px}
+.ringbox em{font-style:normal;color:var(--g);font-size:12px;font-weight:bold}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chip{background:#f6faee;border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;font-size:12px}
+.chip i{font-style:normal;font-size:20px;background:#e8f2d0;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.chip b{display:block;font-size:15px}
+.chip em{font-style:normal;color:var(--g);font-weight:bold}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mr{display:flex;align-items:center;gap:12px;padding:10px;background:#f9fcf3;border-radius:18px;margin-bottom:10px}
+.mi{font-size:28px;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mt{flex:1;font-size:14px}
+.mt small{display:block;margin-top:3px}
+.mk{color:var(--g);font-weight:bold;font-size:20px;text-align:center}
+.mk small{display:block;font-size:11px}
+.srch{margin:12px 0}
+.fch{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.fc{flex:0 0 auto;border:0;background:var(--soft);color:var(--dg);padding:10px 14px;border-radius:14px;font-size:14px}
+.fc.on{background:var(--g);color:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rc{border-radius:18px;background:#f9fcf3;overflow:hidden;padding-bottom:10px}
+.rc b,.rc small,.rc .kc{display:block;padding:0 10px}
+.rc b{margin-top:8px;font-size:14px}
+.kc{color:var(--g);font-weight:bold;margin-top:6px;font-size:13px}
+.rph{font-size:50px;text-align:center;padding:20px 0}
+.err{color:#b00020;font-weight:bold}
+.note{font-size:12px;color:#6b7a5a;text-align:center}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 0;box-shadow:0 -2px 12px rgba(0,0,0,.1)}
+.nav a{text-decoration:none;color:var(--dg);font-size:22px;text-align:center}
+.nav span{display:block;font-size:11px}
+.nav .fab{width:54px;height:54px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-30px;font-size:30px;box-shadow:0 4px 10px rgba(90,140,20,.4)}
 </style>
 </head>
 <body>
-<header><h1>Diet Genius AI</h1></header>
+<section class="hero">
+  <div class="big">🥗</div>
+  <h1>Eat Smart,<br><span>Live Better</span></h1>
+  <p>AI powered food tracking for a healthier you.</p>
+  <a class="cta" href="#form">Get Started<i>›</i></a>
+</section>
 <main>
-  <div class="card">
+  <div class="card" id="form">
+    <h2>Tell us about you</h2>
     <div class="row">
       <div><label>Age</label><input id="age" type="number" value="28"></div>
       <div><label>Sex</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
@@ -56,80 +106,125 @@
     </select>
     <label>Allergies (separate with commas)</label>
     <input id="allergies" type="text" placeholder="e.g. peanut, milk">
-    <button id="go">Get my plan</button>
+    <button class="cta" id="go">Get my plan</button>
   </div>
   <div id="result"></div>
   <p class="note">General information only, not medical advice. Consult a professional.</p>
 </main>
+<nav class="nav">
+  <a href="#form">🏠<span>Home</span></a>
+  <a href="#result">📅<span>Plan</span></a>
+  <a class="fab" href="#form">+</a>
+  <a href="#recipes">🍽<span>Recipes</span></a>
+  <a href="#grocery">🛒<span>Grocery</span></a>
+</nav>
 <script>
-function el(tag, cls, text) {
-  var e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-function val(id) { return document.getElementById(id).value; }
-
-async function post(url, body) {
-  var r = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  if (!r.ok) {
-    var msg = "Something went wrong (" + r.status + "). Please check your numbers.";
-    throw new Error(msg);
-  }
+var $=function(i){return document.getElementById(i);};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+async function post(u,b){
+  var r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+  if(!r.ok)throw new Error("Something went wrong ("+r.status+"). Please check your numbers.");
   return r.json();
 }
+var ICONS=["🍳","🍛","🍲","🍎"],LABELS=["Breakfast","Lunch","Dinner","Snack"],TIMES=["08:00 AM","01:00 PM","08:00 PM","05:00 PM"],BG=["#fdeccf","#e3f2c9","#fbdcd8","#e1e6fa"];
+var WD={Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6,Sunday:0};
+function dateOf(n){var d=new Date();d.setDate(d.getDate()+((WD[n]-d.getDay()+7)%7));return d.getDate()+" "+d.toLocaleString("en",{month:"short"});}
+function base(n){return n.replace(/ \(.*\)$/,"");}
+var FIL=[["All",function(){return true;}],["💪 Protein",function(m){return m.protein_g>=25;}],["🥦 Low Carb",function(m){return m.carbs_g<=45;}],["🍃 Light",function(m){return m.calories<=350;}]];
 
-document.getElementById("go").addEventListener("click", async function () {
-  var out = document.getElementById("result");
-  out.replaceChildren(el("div", "card", "Making your plan..."));
-  var profile = {
-    age: Number(val("age")),
-    sex: val("sex"),
-    height_cm: Number(val("height")),
-    weight_kg: Number(val("weight")),
-    activity: val("activity"),
-    goal: val("goal"),
-    diet_type: val("diet"),
-    allergies: val("allergies").split(",").map(function (s) { return s.trim(); }).filter(Boolean)
-  };
-  try {
-    var t = await post("/targets", profile);
-    var plan = await post("/plan", profile);
-    out.replaceChildren();
+function build(t,plan,quiet){
+  var out=$("result");out.replaceChildren();
+  var c1=el("div","card"),top=el("div","top"),tt=el("div"),acts=el("div","acts");
+  tt.appendChild(el("h2","","Dashboard"));
+  tt.appendChild(el("small","","Your weekly plan, day by day"));
+  [["💾 Save Plan",function(){try{localStorage.setItem("dgPlan",JSON.stringify({t:t,plan:plan}));this.textContent="✅ Saved";}catch(e){}}],
+   ["🗑 Clear",function(){try{localStorage.removeItem("dgPlan");}catch(e){}out.replaceChildren();}],
+   ["🔄 Regenerate",run]].forEach(function(a){var b=el("button","sb",a[0]);b.addEventListener("click",a[1]);acts.appendChild(b);});
+  top.append(tt,acts);
+  var tabs=el("div","tabs"),ringBox=el("div","ringbox"),chips=el("div","chips");
+  c1.append(top,tabs,ringBox,chips);
+  var c2=el("div","card"),dh=el("div","dh"),list=el("div");c2.append(dh,list);
 
-    var top = el("div", "card");
-    top.appendChild(el("h2", "", "Your daily targets"));
-    var stats = el("div", "stats");
-    [["Calories", t.calories + " kcal"], ["Protein", t.protein_g + " g"],
-     ["Carbs", t.carbs_g + " g"], ["Fat", t.fat_g + " g"]].forEach(function (s) {
-      var box = el("div", "stat");
-      box.appendChild(el("b", "", s[1]));
-      box.appendChild(el("span", "", s[0]));
-      stats.appendChild(box);
+  var rec=[],seen={};
+  plan.days.forEach(function(d){d.meals.forEach(function(m,k){var n=base(m.name);if(!seen[n]){seen[n]=1;rec.push({m:m,k:k});}});});
+  var c3=el("div","card"),search=el("input","srch"),fch=el("div","fch"),grid=el("div","rgrid"),fb=[],cur=0;
+  c3.id="recipes";search.type="search";search.placeholder="Search recipes...";
+  c3.append(el("h2","","Trending Recipes"),search,fch,grid);
+  function drawR(){
+    grid.replaceChildren();var q=search.value.trim().toLowerCase(),n=0;
+    rec.forEach(function(r){
+      if(!FIL[cur][1](r.m)||base(r.m.name).toLowerCase().indexOf(q)<0)return;
+      n++;var cd=el("div","rc"),ph=el("div","rph",ICONS[r.k]);ph.style.background=BG[r.k];
+      cd.append(ph,el("b","",base(r.m.name)),el("small","",r.m.protein_g+"g protein · "+r.m.carbs_g+"g carbs"),el("div","kc",r.m.calories+" kcal"));
+      grid.appendChild(cd);
     });
-    top.appendChild(stats);
-    out.appendChild(top);
-
-    plan.days.forEach(function (d) {
-      var card = el("div", "card day");
-      card.appendChild(el("h3", "", d.day));
-      var labels = ["Breakfast", "Lunch", "Dinner", "Snack"];
-      d.meals.forEach(function (m, i) {
-        var row = el("div", "meal");
-        row.appendChild(el("b", "", labels[i] + ": " + m.name));
-        row.appendChild(el("small", "", m.calories + " kcal | P " + m.protein_g + "g | C " + m.carbs_g + "g | F " + m.fat_g + "g"));
-        card.appendChild(row);
-      });
-      out.appendChild(card);
-    });
-  } catch (e) {
-    out.replaceChildren(el("div", "card error", e.message));
+    if(!n)grid.appendChild(el("small","","No recipes found."));
   }
-});
+  FIL.forEach(function(f,i){
+    var b=el("button",i?"fc":"fc on",f[0]);
+    b.addEventListener("click",function(){cur=i;fb.forEach(function(x,j){x.className=j===i?"fc on":"fc";});drawR();});
+    fb.push(b);fch.appendChild(b);
+  });
+  search.addEventListener("input",drawR);drawR();
+
+  var cnt={};
+  plan.days.forEach(function(d){d.meals.forEach(function(m){m.ingredients.forEach(function(g){cnt[g]=(cnt[g]||0)+1;});});});
+  var gr=document.createElement("details");gr.className="card";gr.id="grocery";
+  gr.appendChild(el("summary","","🛒 Grocery List ("+Object.keys(cnt).length+" items)"));
+  Object.keys(cnt).sort().forEach(function(g){gr.appendChild(el("div","gi",g+" × "+cnt[g]+" meals"));});
+  out.append(c1,c2,c3,gr);
+
+  var btns=[];
+  function show(i){
+    var d=plan.days[i],cal=0,p=0,c=0,f=0;
+    d.meals.forEach(function(m){cal+=m.calories;p+=m.protein_g;c+=m.carbs_g;f+=m.fat_g;});
+    var fill=Math.round(Math.min(cal/t.calories,1)*364);
+    ringBox.innerHTML='<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="#e8f0da" stroke-width="12"/><circle cx="70" cy="70" r="58" fill="none" stroke="#7ab51d" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+fill+' 364" transform="rotate(-90 70 70)"/></svg><div><small>Today</small><b>'+cal+'</b><span>kcal</span><em>Goal '+t.calories+' kcal</em></div>';
+    var tot=p*4+c*4+f*9;
+    chips.replaceChildren();
+    [["🥩","Protein",p,p*4],["🌾","Carbs",c,c*4],["🥑","Fat",f,f*9]].forEach(function(x){
+      var ch=el("div","chip"),tx=el("div");
+      tx.append(el("small","",x[1]),el("b","",x[2]+"g"),el("em","",Math.round(x[3]/tot*100)+"%"));
+      ch.append(el("i","",x[0]),tx);chips.appendChild(ch);
+    });
+    btns.forEach(function(b,j){b.className=j===i?"tab on":"tab";});
+    dh.replaceChildren();
+    var dl=el("div");dl.append(el("h2","","Today's Meals"),el("small","",d.day+" · "+d.meals.length+" meals planned"));
+    dh.appendChild(dl);
+    list.replaceChildren();
+    d.meals.forEach(function(m,k){
+      var r=el("div","mr"),mi=el("div","mi",ICONS[k]),mt=el("div","mt"),mk=el("div","mk");
+      mi.style.background=BG[k];
+      mt.append(el("b","",m.name),el("small","",LABELS[k]+" · "+TIMES[k]));
+      mk.append(document.createTextNode(String(m.calories)),el("small","","kcal"));
+      r.append(mi,mt,mk);list.appendChild(r);
+    });
+  }
+  plan.days.forEach(function(d,i){
+    var b=el("button","tab");b.append(el("b","",d.day.slice(0,3).toUpperCase()),el("span","",dateOf(d.day)));
+    b.addEventListener("click",function(){show(i);});tabs.appendChild(b);btns.push(b);
+  });
+  show(0);
+  if(!quiet)c1.scrollIntoView({behavior:"smooth"});
+}
+
+async function run(){
+  var out=$("result");
+  out.replaceChildren(el("div","card","Making your plan..."));
+  var v=function(i){return $(i).value;};
+  var profile={
+    age:Number(v("age")),sex:v("sex"),height_cm:Number(v("height")),weight_kg:Number(v("weight")),
+    activity:v("activity"),goal:v("goal"),diet_type:v("diet"),
+    allergies:v("allergies").split(",").map(function(s){return s.trim();}).filter(Boolean)
+  };
+  try{
+    var t=await post("/targets",profile);
+    var plan=await post("/plan",profile);
+    build(t,plan);
+  }catch(e){out.replaceChildren(el("div","card err",e.message));}
+}
+$("go").addEventListener("click",run);
+try{var s=JSON.parse(localStorage.getItem("dgPlan"));if(s)build(s.t,s.plan,true);}catch(e){}
 </script>
 </body>
 </html>
